@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="250" viewBox="0 0 820 250" role="img" aria-label="go-velox request path: client to api-gateway to limiter-engine to Redis Cluster; the engine returns allow or 429 to the client; config-service feeds the engine rules from etcd">
+  <title>go-velox request path</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ece9e1"/>
+    </marker>
+    <marker id="d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a19d92"/>
+    </marker>
+  </defs>
+  <style>
+    .s  { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .bx { fill: #24231f; stroke: #ece9e1; stroke-width: 1.25; }
+    .nm { font-size: 15px; font-weight: 600; fill: #ece9e1; }
+    .dt { font-size: 12.5px; fill: #a19d92; }
+  </style>
+
+  <rect width="820" height="250" fill="#1b1a17"/>
+  <rect x="0.5" y="0.5" width="819" height="249" fill="none" stroke="#33312b"/>
+
+  <!-- config-service feeds the engine -->
+  <rect class="bx" x="396" y="28" width="150" height="44"/>
+  <text class="s nm" x="471" y="48" text-anchor="middle">config-service</text>
+  <text class="s dt" x="471" y="64" text-anchor="middle">etcd</text>
+  <path d="M471 72 V104" stroke="#a19d92" stroke-width="1.25" stroke-dasharray="4 4" fill="none" marker-end="url(#d)"/>
+  <text class="s dt" x="483" y="92">rules, hot-reloaded</text>
+
+  <!-- request path -->
+  <rect class="bx" x="28" y="106" width="116" height="62"/>
+  <text class="s nm" x="86" y="133" text-anchor="middle">client</text>
+  <text class="s dt" x="86" y="153" text-anchor="middle">tenant traffic</text>
+
+  <rect class="bx" x="204" y="106" width="136" height="62"/>
+  <text class="s nm" x="272" y="133" text-anchor="middle">api-gateway</text>
+  <text class="s dt" x="272" y="153" text-anchor="middle">gRPC / REST</text>
+
+  <rect class="bx" x="396" y="106" width="150" height="62"/>
+  <text class="s nm" x="471" y="133" text-anchor="middle">limiter-engine</text>
+  <text class="s dt" x="471" y="153" text-anchor="middle">atomic Lua</text>
+
+  <rect class="bx" x="642" y="106" width="150" height="62"/>
+  <text class="s nm" x="717" y="133" text-anchor="middle">Redis Cluster</text>
+  <text class="s dt" x="717" y="153" text-anchor="middle">3 masters, 3 replicas</text>
+
+  <g stroke="#ece9e1" stroke-width="1.25" fill="none" marker-end="url(#a)">
+    <path d="M144 137 H202"/>
+    <path d="M340 137 H394"/>
+    <path d="M546 137 H640"/>
+  </g>
+
+  <!-- decision returns to the client -->
+  <path d="M471 168 V214 H86 V170" stroke="#ece9e1" stroke-width="1.25" fill="none" marker-end="url(#a)"/>
+  <text class="s" x="278" y="206" font-size="13.5" text-anchor="middle" fill="#ece9e1">decision: <tspan font-weight="600">allow</tspan> or <tspan font-weight="700" fill="#c9a96a">429</tspan></text>
+</svg>

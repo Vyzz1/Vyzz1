@@ -1,20 +1,27 @@
-# 💫 About Me:
-🚀 I’m currently a software engineering student<br>✈️ I’m looking to be a fullstack developer<br>🎸 I really like playing guitar<br>🌍 I aspire to pursue an MSc degree abroad should the opportunity arise
+<img src="./assets/header.svg" width="820" alt="Khang Vỹ Huỳnh, backend engineer, 1+ years of experience" />
 
+Backend engineer working at the intersection of distributed systems and cloud-native infrastructure. I care about how systems behave under failure, how services coordinate, and what it takes to make infrastructure reliable at scale.
 
-## 🌐 Socials:
-[![Facebook](https://img.shields.io/badge/Facebook-%231877F2.svg?logo=Facebook&logoColor=white)](https://facebook.com/anh.n.huynh.1) [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/anh.1.v) 
+[Email](mailto:vykhanghuynh@gmail.com) · [LinkedIn](https://linkedin.com/in/YOUR_HANDLE) · [Facebook](https://facebook.com/anh.n.huynh.1) · [Instagram](https://instagram.com/anh.1.v)
 
-# 💻 Tech Stack:
-![Spring](https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)  ![Next JS](https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB)
+## go-velox
 
-# 📊 GitHub Stats:
-![](https://github-readme-streak-stats.herokuapp.com/?user=Vyzz1&theme=dark&hide_border=true)<br/>
-![](https://github-readme-stats.vercel.app/api/top-langs/?username=Vyzz1&theme=dark&hide_border=true&include_all_commits=false&count_private=false&layout=compact)
+**[go-velox](https://github.com/Vyzz1/go-velox)** is a distributed rate limiter as a service, written in Go. Four services: gateway, limiter engine, config service, and a UDP gossip agent for peer discovery.
 
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=radical)
+<img src="./assets/ratelimit-flow.svg" width="820" alt="go-velox request path: client, api-gateway, limiter-engine, Redis Cluster, with an allow or 429 decision returned to the client" />
 
----
+- **Atomic decisions.** Each limit check runs as one Lua script against a 6-node Redis Cluster (3 masters, 3 replicas).
+- **Hot-reloaded rules.** Tenant rules live in etcd and reach the engine without a restart.
+- **Stack:** Go, gRPC, Redis Cluster, etcd, Helm.
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+## Stack
+
+| | |
+|---|---|
+| Languages | Go, Java, TypeScript |
+| Backend | Spring Boot, Gin, gRPC, Express |
+| Data | PostgreSQL, Redis, etcd, MongoDB, Flyway |
+| Async | RabbitMQ, Spring Batch, transactional outbox |
+| Infra | Docker, Kubernetes, ArgoCD |
+| Observability | OpenTelemetry, Prometheus, Grafana, Jaeger |
+| Frontend | React, Next.js, Tailwind, shadcn/ui |
